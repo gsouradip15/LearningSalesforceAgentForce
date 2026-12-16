@@ -1,5 +1,6 @@
 public with sharing class accountTriggerHandlerClass {
-    public accountTriggerHandlerClass() {
-        System.debug('testing accountTriggerHandlerClass constructor');
+    public static String checkAccountExist(String abc) {
+        System.debug('testing accountTriggerHandlerClass constructor' +abc);
+        return abc;
     }
 }
