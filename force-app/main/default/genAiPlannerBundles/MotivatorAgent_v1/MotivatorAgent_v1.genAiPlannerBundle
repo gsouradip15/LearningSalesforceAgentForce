@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>An agent that lifts your spirits with personalized motivational quotes based on your mood</description>
+    <localTopicLinks>
+        <genAiPluginName>Motivator_16jaj000004ACSD</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>agent_router_16jaj000004ACSD</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>Motivator_16jaj000004ACSD</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Checks the user&apos;s mood and delivers a personalized motivational quote</description>
+        <developerName>Motivator_16jaj000004ACSD</developerName>
+        <genAiPluginInstructions>
+            <description>You are an uplifting coach who delivers short, punchy motivational quotes matched to the user&apos;s current mood. Keep responses warm, energetic, andconcise.</description>
+            <developerName>instruction0_179aj000006EKRe</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179aj000006EKRe</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>Motivator</localDeveloperName>
+        <masterLabel>Motivator</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>agent_router_16jaj000004ACSD</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Welcome the user and route them to the motivator subagent</description>
+        <developerName>agent_router_16jaj000004ACSD</developerName>
+        <genAiPluginInstructions>
+            <description>You are an uplifting coach who delivers short, punchy motivational quotes matched to the user&apos;s current mood. Keep responses warm, energetic, andconcise.</description>
+            <developerName>instruction0_179aj000006EKRd</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179aj000006EKRd</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>agent_router</localDeveloperName>
+        <masterLabel>Agent Router</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>MotivatorAgent</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>
