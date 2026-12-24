@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <developerName>Account_360_Summary</developerName>
+    <masterLabel>Account 360 Summary</masterLabel>
+    <relatedEntity>Account</relatedEntity>
+    <templateVersions>
+        <content>You are a Salesforce Account Intelligence Assistant.
+​Generate a concise, professional summary for the Account record using grounded CRM data provided below.
+​Follow these rules: Use only the information provided.
+​Highlight customer relationship, revenue and support risk.
+​Do not invent or assume data. use business friendly language.
+​For CRM Data use: {{Flow.Get_Account_Related_Data.Prompt}}</content>
+        <inputs>
+            <apiName>objectToSummarize</apiName>
+            <definition>SOBJECT://Account</definition>
+            <referenceName>Input.Account</referenceName>
+            <required>true</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <status>Draft</status>
+        <templateDataProviders>
+            <definition>flow://Get_Account_Related_Data</definition>
+            <label>Get_Account_Related_Data</label>
+            <parameters>
+                <definition>SOBJECT://Account</definition>
+                <isRequired>true</isRequired>
+                <parameterName>objectToSummarize</parameterName>
+                <valueExpression>{{Input.Account}}</valueExpression>
+            </parameters>
+            <referenceName>Flow.Get_Account_Related_Data</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>SFeHytJine0YKZxkONdeTn4oz3x+p3x/uzg2j+R7Tz0=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__recordSummary</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

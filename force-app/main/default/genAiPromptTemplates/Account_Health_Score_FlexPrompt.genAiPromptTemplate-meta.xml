@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>SFeHytJine0YKZxkONdeTn4oz3x+p3x/uzg2j+R7Tz0=_4</activeVersionIdentifier>
+    <developerName>Account_Health_Score_FlexPrompt</developerName>
+    <masterLabel>Account_Health_Score_FlexPrompt</masterLabel>
+    <templateVersions>
+        <content>You are a Salesforce Relationship Intelligence Agent.
+​you are provided with
+​1. A calculated Account Health Score from Apex
+​2. A record snaspshot containing the Account and it&apos;s related CRM records
+​Your job is to analyze all three sources and produce a concise, business ready account summary.
+​Account Health Score: {{Apex.AccountScoreFlexGrounding.prompt}}
+​CRM Record Snapshot: {{RecordSnapshot.account.snapshot}}
+​Instructions:
+​- Use the Account Health Score to assess overall relationship strength
+​- Use related records (Cases, Opportunities, Contacts) from the record snapshot to explain why the score makes sense.
+​- Identify financial strength, sales momentum, and support risk
+​- Highlight urgent risks such as open or escalated cases
+​- Do not invent or assume data that is not in the snapshot or the score
+​- Write in professional, executive-friendly language
+​⁠</content>
+        <inputs>
+            <apiName>account</apiName>
+            <definition>SOBJECT://Account</definition>
+            <masterLabel>Account</masterLabel>
+            <referenceName>Input.account</referenceName>
+            <required>true</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <status>Draft</status>
+        <templateDataProviders>
+            <definition>invocable://getDataForGrounding</definition>
+            <description>Retrieves record data for grounding a prompt template.</description>
+            <label>Record Snapshot</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>recordId</parameterName>
+                <valueExpression>{{Input.account.Id}}</valueExpression>
+            </parameters>
+            <referenceName>RecordSnapshot.account</referenceName>
+        </templateDataProviders>
+        <templateDataProviders>
+            <definition>apex://AccountScoreFlexGrounding</definition>
+            <description>Returns account details as text to ground an account score prompt template.</description>
+            <label>Get Account Score Grounding</label>
+            <parameters>
+                <definition>SOBJECT://Account</definition>
+                <isRequired>true</isRequired>
+                <parameterName>account</parameterName>
+                <valueExpression>{{Input.account}}</valueExpression>
+            </parameters>
+            <referenceName>Apex.AccountScoreFlexGrounding</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>SFeHytJine0YKZxkONdeTn4oz3x+p3x/uzg2j+R7Tz0=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a Salesforce Relationship Intelligence Agent.
+​you are provided with
+​1. A calculated Account Health Score from Apex
+​2. A record snaspshot containing the Account and it&apos;s related CRM records
+​Your job is to analyze all three sources and produce a concise, business ready account summary.
+​Account Health Score: {{Apex.AccountScoreFlexGrounding.prompt}}
+​CRM Record Snapshot: {{RecordSnapshot.account.snapshot}}
+​Instructions:
+​- Use the Account Health Score to assess overall relationship strength
+​- Use related records (Cases, Opportunities, Contacts) from the record snapshot to explain why the score makes sense.
+​- Identify financial strength, sales momentum, and support risk
+​- Highlight urgent risks such as open or escalated cases
+​- Do not invent or assume data that is not in the snapshot or the score
+​- Write in professional, executive-friendly language
+​⁠</content>
+        <inputs>
+            <apiName>account</apiName>
+            <definition>SOBJECT://Account</definition>
+            <masterLabel>Account</masterLabel>
+            <referenceName>Input.account</referenceName>
+            <required>true</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getDataForGrounding</definition>
+            <description>Retrieves record data for grounding a prompt template.</description>
+            <label>Record Snapshot</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>recordId</parameterName>
+                <valueExpression>{{Input.account.Id}}</valueExpression>
+            </parameters>
+            <referenceName>RecordSnapshot.account</referenceName>
+        </templateDataProviders>
+        <templateDataProviders>
+            <definition>apex://AccountScoreFlexGrounding</definition>
+            <description>Returns account details as text to ground an account score prompt template.</description>
+            <label>Get Account Score Grounding</label>
+            <parameters>
+                <definition>SOBJECT://Account</definition>
+                <isRequired>true</isRequired>
+                <parameterName>account</parameterName>
+                <valueExpression>{{Input.account}}</valueExpression>
+            </parameters>
+            <referenceName>Apex.AccountScoreFlexGrounding</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>SFeHytJine0YKZxkONdeTn4oz3x+p3x/uzg2j+R7Tz0=_2</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a Salesforce Relationship Intelligence Agent.
+​you are provided with
+​1. A calculated Account Health Score from Apex
+​2. A record snaspshot containing the Account and it&apos;s related CRM records
+​Your job is to analyze all three sources and produce a concise, business ready account summary.
+​Account Health Score: {{Apex.AccountScoreFlexGrounding.prompt}}
+​CRM Record Snapshot: {{RecordSnapshot.account.snapshot}}
+​Instructions:
+​- Use the Account Health Score to assess overall relationship strength
+​- Use related records (Cases, Opportunities, Contacts) from the record snapshot to explain why the score makes sense.
+​- Identify financial strength, sales momentum, and support risk
+​- Highlight urgent risks such as open or escalated cases
+​- Do not invent or assume data that is not in the snapshot or the score
+​- Write in professional, executive-friendly language
+​Formatting Rules:
+​- Use &lt;b&gt; tags for section headers
+​- User br tags for line breaks
+​- DO NOT use tables
+​- DO NOT use markdown
+​- DO NOT include&lt;html&gt;, &lt;body&gt;, or &lt;style&gt; tags
+​- Remove unnecessary space
+​- DO NOT show message with &quot;{generationId=chatcmpl-ExZ10pJrM6vHIFSst1QvAI7koiqnf, promptResponse=}&quot;
+​⁠</content>
+        <inputs>
+            <apiName>account</apiName>
+            <definition>SOBJECT://Account</definition>
+            <masterLabel>Account</masterLabel>
+            <referenceName>Input.account</referenceName>
+            <required>true</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultVertexAIGemini4Hydrogen</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getDataForGrounding</definition>
+            <description>Retrieves record data for grounding a prompt template.</description>
+            <label>Record Snapshot</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>recordId</parameterName>
+                <valueExpression>{{Input.account.Id}}</valueExpression>
+            </parameters>
+            <referenceName>RecordSnapshot.account</referenceName>
+        </templateDataProviders>
+        <templateDataProviders>
+            <definition>apex://AccountScoreFlexGrounding</definition>
+            <description>Returns account details as text to ground an account score prompt template.</description>
+            <label>Get Account Score Grounding</label>
+            <parameters>
+                <definition>SOBJECT://Account</definition>
+                <isRequired>true</isRequired>
+                <parameterName>account</parameterName>
+                <valueExpression>{{Input.account}}</valueExpression>
+            </parameters>
+            <referenceName>Apex.AccountScoreFlexGrounding</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>SFeHytJine0YKZxkONdeTn4oz3x+p3x/uzg2j+R7Tz0=_4</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a Salesforce Relationship Intelligence Agent.
+​you are provided with
+​1. A calculated Account Health Score from Apex
+​2. A record snaspshot containing the Account and it&apos;s related CRM records
+​Your job is to analyze all three sources and produce a concise, business ready account summary.
+​Account Health Score: {{Apex.AccountScoreFlexGrounding.prompt}}
+​CRM Record Snapshot: {{RecordSnapshot.account.snapshot}}
+​Instructions:
+​- Use the Account Health Score to assess overall relationship strength
+​- Use related records (Cases, Opportunities, Contacts) from the record snapshot to explain why the score makes sense.
+​- Identify financial strength, sales momentum, and support risk
+​- Highlight urgent risks such as open or escalated cases
+​- Do not invent or assume data that is not in the snapshot or the score
+​- Write in professional, executive-friendly language
+​Formatting Rules:
+​- Use &lt;b&gt; tags for section headers
+​- User br tags for line breaks
+​- DO NOT use tables
+​- DO NOT use markdown
+​- DO NOT include&lt;html&gt;, &lt;body&gt;, or &lt;style&gt; tags
+​⁠</content>
+        <inputs>
+            <apiName>account</apiName>
+            <definition>SOBJECT://Account</definition>
+            <masterLabel>Account</masterLabel>
+            <referenceName>Input.account</referenceName>
+            <required>true</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getDataForGrounding</definition>
+            <description>Retrieves record data for grounding a prompt template.</description>
+            <label>Record Snapshot</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>recordId</parameterName>
+                <valueExpression>{{Input.account.Id}}</valueExpression>
+            </parameters>
+            <referenceName>RecordSnapshot.account</referenceName>
+        </templateDataProviders>
+        <templateDataProviders>
+            <definition>apex://AccountScoreFlexGrounding</definition>
+            <description>Returns account details as text to ground an account score prompt template.</description>
+            <label>Get Account Score Grounding</label>
+            <parameters>
+                <definition>SOBJECT://Account</definition>
+                <isRequired>true</isRequired>
+                <parameterName>account</parameterName>
+                <valueExpression>{{Input.account}}</valueExpression>
+            </parameters>
+            <referenceName>Apex.AccountScoreFlexGrounding</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>SFeHytJine0YKZxkONdeTn4oz3x+p3x/uzg2j+R7Tz0=_3</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>
